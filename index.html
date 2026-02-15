@@ -396,7 +396,7 @@
       }
 
       const q = currentQuestions[currentIndex];
-      document.getElementById('question').innerText = q.japanese;
+      document.getElementById('question').innerHTML = q.japanese + '<br><br>' + q.english;
       document.getElementById('answer').innerText = q.answer;
       document.getElementById('progress').innerText = `${currentIndex + 1} / ${currentQuestions.length}`;
 
