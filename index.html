@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>金フレ</title>
+  <title>💰 金フレ</title>
   <style>
     * {
       margin: 0;
@@ -77,8 +77,8 @@
     .card {
       background: white;
       border-radius: 15px;
-      padding: 60px 40px;
-      min-height: 400px;
+      padding: 40px 30px;
+      min-height: 350px;
       box-shadow: 0 10px 30px rgba(255,165,0,0.3);
       display: flex;
       flex-direction: column;
@@ -98,13 +98,13 @@
     }
 
     .question-text {
-      font-size: 2.5em;
+      font-size: 1.8em;
       color: #333;
-      line-height: 2;
+      line-height: 1.8;
     }
 
     .answer-text {
-      font-size: 4em;
+      font-size: 3em;
       color: #FFD700;
       font-weight: bold;
       text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
@@ -236,13 +236,13 @@
     }
 
     .weak-point-question {
-      font-size: 1.3em;
+      font-size: 1.1em;
       color: #333;
       flex: 1;
     }
 
     .weak-point-answer {
-      font-size: 1.8em;
+      font-size: 1.5em;
       color: #FFD700;
       font-weight: bold;
       margin-left: 20px;
@@ -251,7 +251,7 @@
     }
 
     .weak-point-accuracy {
-      font-size: 1.1em;
+      font-size: 1em;
       color: #FFA500;
       font-weight: bold;
       margin-left: 20px;
@@ -264,10 +264,10 @@
         font-size: 2em;
       }
       .question-text {
-        font-size: 2em;
+        font-size: 1.5em;
       }
       .answer-text {
-        font-size: 3em;
+        font-size: 2.5em;
       }
       .button-container {
         flex-direction: column;
@@ -325,8 +325,7 @@
   </div>
 
   <script>
-    // Google Apps Script のウェブアプリURL を入力
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw22RqqzF4fClk-lGbKWvCDJt9n29Jo4cWQSHNY3CpgKzoq2NI7OYjGG95R_w2P-XTzhQ/exec'; // ← ここに貼り付け
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw22RqqzF4fClk-lGbKWvCDJt9n29Jo4cWQSHNY3CpgKzoq2NI7OYjGG95R_w2P-XTzhQ/exec';
 
     let allQuestions = [];
     let currentQuestions = [];
@@ -343,11 +342,12 @@
       try {
         const response = await fetch(SCRIPT_URL + '?action=getData');
         const data = await response.json();
+        console.log('Loaded data:', data);
         allQuestions = data;
         document.getElementById('loading').style.display = 'none';
       } catch (error) {
         console.error('エラー:', error);
-        alert('データの読み込みに失敗しました');
+        alert('データの読み込みに失敗しました: ' + error.message);
         document.getElementById('loading').style.display = 'none';
       }
     }
@@ -397,7 +397,7 @@
 
       const q = currentQuestions[currentIndex];
       document.getElementById('question').innerText = q.japanese;
-      document.getElementById('answer').innerText = q.english;
+      document.getElementById('answer').innerText = q.answer;
       document.getElementById('progress').innerText = `${currentIndex + 1} / ${currentQuestions.length}`;
 
       if (q.total > 0) {
@@ -509,7 +509,7 @@
           html += `
             <div class="weak-point-item">
               <div class="weak-point-question">${index + 1}. ${q.japanese}</div>
-              <div class="weak-point-answer">${q.english}</div>
+              <div class="weak-point-answer">${q.answer}</div>
               <div class="weak-point-accuracy" style="color: ${accuracyColor};">${accuracyText}</div>
             </div>
           `;
@@ -523,6 +523,4 @@
     }
   </script>
 </body>
-
 </html>
-
